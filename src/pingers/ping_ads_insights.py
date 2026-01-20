@@ -10,7 +10,6 @@ from pydantic import BaseModel
 from src import crud
 from src.models import *
 from src.models.enums.EPlatform import PLATFORMS
-from src.pingers.ping_crm import ping_crm
 from src.utils import convert_to_USD, element_to_list, read_query_into_df
 from src.crud.utils.get_performance import column_label_dict, money_columns
 
@@ -150,10 +149,8 @@ def ping_ads_insights_all_platforms(
     df = df.fillna(0)
 
     if get_industry:
-        crm = ping_crm()
-        crm = crm[["shop_id", "industry"]]
-        df = df.merge(crm, on="shop_id", how="left")
-        df.industry = df.industry.apply(lambda x: x if type(x) == str else "unknown")
-        df.industry = df.industry.replace({"Unknown": "unknown"})
+        industries = db.query(Shop.id, Shop.industry).all()
+        df = df.merge(pd.DataFrame(industries, columns=["shop_id", "industry"]), on="shop_id", how="left")
+        df.industry = df.industry.fillna("unknown")
 
     return df

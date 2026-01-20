@@ -8,7 +8,7 @@ from loguru import logger
 from src.crud.base import CRUDBase
 from src.models import FacebookDailyPerformance
 from src.models.enums.facebook.creative_features import TextType
-from src.models import FacebookCreativeFeatures, Crm
+from src.models import FacebookCreativeFeatures, Shop
 from src.schemas.facebook.facebook_creative_features import (
     FacebookCreativeFeaturesCreate,
     FacebookCreativeFeaturesUpdate,
@@ -31,8 +31,8 @@ class CRUDFacebookCreativeFeatures(
         sample_size: int = 10000,
         industry: Industry | None = None,
     ) -> list[FacebookCreativeFeatures]:
-        time_filter = FacebookDailyPerformance.date_start.between(start_date, end_date)
-        industry_filter = Crm.industry_enum == industry
+        # time_filter = FacebookDailyPerformance.date_start.between(start_date, end_date)
+        # industry_filter = Shop.industry_enum == industry
         # count total number of ads
         # count_filters = [time_filter]
         # if industry is not None:
@@ -40,7 +40,7 @@ class CRUDFacebookCreativeFeatures(
         # t0 = time.time()
         # total_number_of_ads = (
         #     db.query(FacebookDailyPerformance)
-        #     .join(Crm, FacebookDailyPerformance.shop_id == Crm.shop_id)
+        #     .join(Shop, FacebookDailyPerformance.shop_id == Shop.shop_id)
         #     .filter(*count_filters)
         #     .distinct(FacebookDailyPerformance.ad_id, FacebookDailyPerformance.shop_id)
         #     .count()
@@ -68,9 +68,9 @@ class CRUDFacebookCreativeFeatures(
             )
             filters.append(FacebookDailyPerformance.date_start.between(start_date, end_date))
         if industry is not None:
-            query = query.join(Crm, self.model.shop_id == Crm.shop_id)
-            filters.append(Crm.industry_enum == industry)
-            query = query.add_column(Crm.industry_enum)
+            query = query.join(Shop, self.model.shop_id == Shop.id)
+            filters.append(Shop.industry_enum == industry)
+            query = query.add_column(Shop.industry_enum)
 
         # sample stochastity
         # query = query.distinct(self.model.ad_id, self.model.shop_id)

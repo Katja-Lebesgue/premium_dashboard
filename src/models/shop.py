@@ -1,24 +1,29 @@
 from datetime import datetime, timedelta
-from typing import Any
 
-from sqlalchemy import (BigInteger, Boolean, Column, Date, DateTime, Enum,
-                        ForeignKey, Sequence, String, cast, func)
+from sqlalchemy import (
+    BigInteger,
+    Boolean,
+    case,
+    Column,
+    Date,
+    DateTime,
+    Enum,
+    ForeignKey,
+    func,
+    Sequence,
+    String,
+)
 from sqlalchemy.dialects import sqlite
 from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.ext.hybrid import hybrid_property
 from sqlalchemy.orm import relationship
-from sqlalchemy.orm.dynamic import AppenderQuery
 
+from src.models.enums.industry import Industry
 from src.database.base_class import Base
 from src.models.enums import EcommercePlatform
 
 
 class Shop(Base):
-    id = Column(
-        BigInteger().with_variant(sqlite.INTEGER, "sqlite"),
-        Sequence("hibernate_sequence"),
-        primary_key=True,
-        autoincrement=True,
-    )
     id = Column(
         BigInteger().with_variant(sqlite.INTEGER, "sqlite"),
         Sequence("hibernate_sequence"),
@@ -31,6 +36,7 @@ class Shop(Base):
     iana_timezone = Column(String)
     location = Column(String)
     contact_email = Column(String)
+    industry = Column(String)
     email_settings = Column(
         JSONB().with_variant(sqlite.JSON, "sqlite"),
         default={
@@ -69,3 +75,16 @@ class Shop(Base):
     google_ads_insights = relationship("GoogleAdsInsights", back_populates="shop", lazy="dynamic")
     google_ad_accounts = relationship("GoogleAdAccount", back_populates="shop", lazy="dynamic")
     tiktok_ad_accounts = relationship("TikTokAdAccount", back_populates="shop", lazy="dynamic")
+
+    @hybrid_property
+    def industry_enum(self) -> Industry:
+        if not len(self.industry):
+            return Industry.unknown
+        return Industry(self.industry.lower().replace(" ", "_"))
+
+    @industry_enum.expression
+    def industry_enum(cls):
+        return case(
+            [(func.length(cls.industry) == 0, "unknown")],
+            else_=func.lower(func.replace(cls.industry, " ", "_")),
+        )

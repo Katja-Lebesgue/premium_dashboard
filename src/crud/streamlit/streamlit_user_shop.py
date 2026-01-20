@@ -1,13 +1,9 @@
-from typing import List
-
-import pandas as pd
 from sqlalchemy.orm import Session
 
 from src.crud.base import CRUDBase
 from src.models import Shop
 from src.models.streamlit import *
 from src.schemas.streamlit import *
-from src.utils import element_to_list
 
 
 class CRUDStreamlitUserShop(CRUDBase[StreamlitUserShop, StreamlitUserShopCreate, StreamlitUserShopUpdate]):
@@ -20,13 +16,6 @@ class CRUDStreamlitUserShop(CRUDBase[StreamlitUserShop, StreamlitUserShopCreate,
             self.model.streamlit_user_id == streamlit_user_id, self.model.shop_id == shop_id
         ).delete()
         db.commit()
-
-    def get_shops_by_streamlit_user_id(self, db: Session, streamlit_user_id: int) -> pd.DataFrame:
-        return (
-            db.query(Shop.id, Shop.name)
-            .join(self.model, self.model.shop_id == Shop.id)
-            .filter(self.model.streamlit_user_id == streamlit_user_id)
-        ).all()
 
     def get_shops_by_streamlit_user_id(self, db: Session, streamlit_user_id: int) -> list[Shop]:
         return (

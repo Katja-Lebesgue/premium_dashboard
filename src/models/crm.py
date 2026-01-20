@@ -1,8 +1,6 @@
-from sqlalchemy import TIMESTAMP, BigInteger, Boolean, Column, Date, Float, Integer, String, func, case
-from sqlalchemy.ext.hybrid import hybrid_property
+from sqlalchemy import TIMESTAMP, BigInteger, Boolean, Column, Date, Float, Integer, String
 
 from src.database.base_class import Base
-from src.models.enums import Industry
 
 
 class Crm(Base):
@@ -26,22 +24,8 @@ class Crm(Base):
     login_url = Column(String, nullable=False)
     uninstall_date = Column(Date)
     total_active_competitors = Column(Integer)
-    industry = Column(String)
     acquisition_channel = Column(String)
     shopify_app_store_keyword = Column(String)
     reply_received = Column(String)
     notes = Column(String)
     is_paying_or_appsumo = Column(String(3), nullable=False)
-
-    @hybrid_property
-    def industry_enum(self) -> Industry:
-        if not len(self.industry):
-            return Industry.unknown
-        return Industry(self.industry.lower().replace(" ", "_"))
-
-    @industry_enum.expression
-    def industry_enum(cls):
-        return case(
-            [(func.length(cls.industry) == 0, "unknown")],
-            else_=func.lower(func.replace(cls.industry, " ", "_")),
-        )

@@ -1,5 +1,4 @@
 from .ping_ads_insights import ping_ads_insights_all_platforms, ping_ads_insights_by_platform
-from .ping_crm import ping_crm
 from .ping_facebook_creative_and_performance import ping_facebook_creative_and_performance
 from .ping_facebook_creative_features import ping_facebook_creative
 from .ping_facebook_creative_target_and_performance import ping_facebook_creative_target_and_performance
