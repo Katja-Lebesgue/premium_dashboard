@@ -4956,4 +4956,4 @@ testing = ["big-O", "jaraco.functools", "jaraco.itertools", "more-itertools", "p
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.10"
-content-hash = "7318ac5abb647bb23af940bcd747b6f9c2f2dd397babd627f8316fc61b6de653"
+content-hash = "ba9299db83725987f3fdfe87696520ff748447ad3dd49fa827b93d1110e97d2e"

@@ -17,7 +17,7 @@ streamlit-option-menu = "^0.3.2"
 sqlalchemy = "1.4.35"
 pyyaml = "^6.0"
 bcrypt = "^4.0.1"
-extra-streamlit-components = "0.1.60"
+extra-streamlit-components = "^0.1.56"
 loguru = "^0.7.0"
 psycopg2-binary = "^2.9.6"
 pydantic = {extras = ["email"], version = "^1.10.7"}
