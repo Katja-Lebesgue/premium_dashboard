@@ -1007,14 +1007,14 @@ tests = ["asttokens (>=2.1.0)", "coverage", "coverage-enable-subprocess", "ipyth
 
 [[package]]
 name = "extra-streamlit-components"
-version = "0.1.70"
+version = "0.1.60"
 description = "An all-in-one place, to find complex or just natively unavailable components on streamlit."
 optional = false
 python-versions = ">=3.6"
 groups = ["main"]
 files = [
-    {file = "extra_streamlit_components-0.1.70-py3-none-any.whl", hash = "sha256:ef6df5fe5a7aeef2a4bc44ca12bd15b88b57d562bf31f26fd4096b4341041392"},
-    {file = "extra_streamlit_components-0.1.70.tar.gz", hash = "sha256:72c87e778a2f5ebd1a2b578eebc8d9327ef7505b5e8a9bd4218ade83e4c0439d"},
+    {file = "extra_streamlit_components-0.1.60-py3-none-any.whl", hash = "sha256:14378edc31bb7d8bfa1525c0e340a43bddcc6d3855e87edca0e3f014b09ffbae"},
+    {file = "extra_streamlit_components-0.1.60.tar.gz", hash = "sha256:9512870c431fd8af6e11282bb5a5293f3a1b48d834152e5c9e9a11ceed738586"},
 ]
 
 [package.dependencies]
@@ -2604,7 +2604,7 @@ numpy = [
     {version = ">=1.21.2", markers = "platform_system != \"Darwin\" and python_version >= \"3.10\""},
     {version = ">=1.26.0", markers = "python_version >= \"3.12\""},
     {version = ">=1.23.5", markers = "python_version == \"3.11\""},
-    {version = ">=1.21.4", markers = "python_version >= \"3.10\" and platform_system == \"Darwin\""},
+    {version = ">=1.21.4", markers = "python_version == \"3.10\" and platform_system == \"Darwin\""},
 ]
 
 [[package]]
@@ -4956,4 +4956,4 @@ testing = ["big-O", "jaraco.functools", "jaraco.itertools", "more-itertools", "p
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.10"
-content-hash = "ba9299db83725987f3fdfe87696520ff748447ad3dd49fa827b93d1110e97d2e"
+content-hash = "7318ac5abb647bb23af940bcd747b6f9c2f2dd397babd627f8316fc61b6de653"
