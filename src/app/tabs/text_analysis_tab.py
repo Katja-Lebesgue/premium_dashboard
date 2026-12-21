@@ -44,7 +44,7 @@ def ping_text_samples(text_type: TextType, sample_size: int = 10_000, n_months: 
         df = pd.concat([df, industry_df], axis=0)
     test_shop_ids = [shop_.id for shop_ in crud.shop.get_test_shops(db=db)]
     df = df[~df.shop_id.isin(test_shop_ids)]
-    df = df.rename(columns={"industry_enum": "industry"})
+    df = df.rename(columns={"primary_industry": "industry"})
 
     return df
 

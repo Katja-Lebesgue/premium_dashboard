@@ -32,7 +32,7 @@ class CRUDFacebookCreativeFeatures(
         industry: Industry | None = None,
     ) -> list[FacebookCreativeFeatures]:
         # time_filter = FacebookDailyPerformance.date_start.between(start_date, end_date)
-        # industry_filter = Shop.industry_enum == industry
+        # industry_filter = Shop.primary_industry == industry
         # count total number of ads
         # count_filters = [time_filter]
         # if industry is not None:
@@ -69,8 +69,8 @@ class CRUDFacebookCreativeFeatures(
             filters.append(FacebookDailyPerformance.date_start.between(start_date, end_date))
         if industry is not None:
             query = query.join(Shop, self.model.shop_id == Shop.id)
-            filters.append(Shop.industry_enum == industry)
-            query = query.add_column(Shop.industry_enum)
+            filters.append(Shop.primary_industry == industry.value)
+            query = query.add_column(Shop.primary_industry.label("primary_industry"))
 
         # sample stochastity
         # query = query.distinct(self.model.ad_id, self.model.shop_id)

@@ -3,7 +3,6 @@ from datetime import datetime, timedelta
 from sqlalchemy import (
     BigInteger,
     Boolean,
-    case,
     Column,
     Date,
     DateTime,
@@ -12,8 +11,9 @@ from sqlalchemy import (
     func,
     Sequence,
     String,
+    type_coerce,
 )
-from sqlalchemy.dialects import sqlite
+from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.ext.hybrid import hybrid_property
 from sqlalchemy.orm import relationship
@@ -36,7 +36,7 @@ class Shop(Base):
     iana_timezone = Column(String)
     location = Column(String)
     contact_email = Column(String)
-    industry = Column(String)
+    industries = Column(postgresql.ARRAY(String).with_variant(sqlite.JSON, "sqlite"))
     email_settings = Column(
         JSONB().with_variant(sqlite.JSON, "sqlite"),
         default={
@@ -76,15 +76,13 @@ class Shop(Base):
     google_ad_accounts = relationship("GoogleAdAccount", back_populates="shop", lazy="dynamic")
     tiktok_ad_accounts = relationship("TikTokAdAccount", back_populates="shop", lazy="dynamic")
 
+    # the first of the shop's industries is its main one
     @hybrid_property
-    def industry_enum(self) -> Industry:
-        if not len(self.industry):
+    def primary_industry(self) -> Industry:
+        if not self.industries:
             return Industry.unknown
-        return Industry(self.industry.lower().replace(" ", "_"))
+        return Industry(self.industries[0])
 
-    @industry_enum.expression
-    def industry_enum(cls):
-        return case(
-            [(func.length(cls.industry) == 0, "unknown")],
-            else_=func.lower(func.replace(cls.industry, " ", "_")),
-        )
+    @primary_industry.expression
+    def primary_industry(cls):
+        return func.coalesce(type_coerce(cls.industries, postgresql.ARRAY(String))[1], Industry.unknown.value)
