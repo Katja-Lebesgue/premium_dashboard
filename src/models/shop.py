@@ -34,7 +34,6 @@ class Shop(Base):
     billing_date = Column(Date, default=lambda: datetime.now() + timedelta(days=14))
     currency = Column(String)
     iana_timezone = Column(String)
-    location = Column(String)
     contact_email = Column(String)
     industries = Column(postgresql.ARRAY(String).with_variant(sqlite.JSON, "sqlite"))
     email_settings = Column(
@@ -60,7 +59,6 @@ class Shop(Base):
     )
     platform = Column(Enum(EcommercePlatform, native_enum=False), nullable=False)
     closed = Column(Boolean, default=False)
-    modules = Column(String, nullable=False)
     app = Column(String, nullable=False)
     owner_id = Column(
         BigInteger().with_variant(sqlite.INTEGER, "sqlite"), ForeignKey("user.id"), nullable=True
