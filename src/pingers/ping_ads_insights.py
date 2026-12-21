@@ -149,7 +149,7 @@ def ping_ads_insights_all_platforms(
     df = df.fillna(0)
 
     if get_industry:
-        industries = db.query(Shop.id, Shop.industry).all()
+        industries = db.query(Shop.id, Shop.primary_industry).all()
         df = df.merge(pd.DataFrame(industries, columns=["shop_id", "industry"]), on="shop_id", how="left")
         df.industry = df.industry.fillna("unknown")
 
